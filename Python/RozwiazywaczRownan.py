@@ -11,8 +11,24 @@ class Rational:
     nm = 0
     dm = 0
     def __init__(self, num, dem=1):
-        self.nm = num
-        self.dm = dem
+        if isinstance(num, str):
+            if re.compile('^[\-]?[0-9]+/[0-9]+$').match(num):
+                self.nm = int(num.split('/')[0])
+                self.dm = int(num.split('/')[1])
+            elif re.compile('^[\-]?[0-9]$').match(num):
+                num = int(num)
+                self.nm = num
+                self.dm = 1
+            else:
+                num = float(num)
+                self.nm = num
+                self.dm = 1
+        elif isinstance(num, float):
+            self.nm = num
+            self.dm = 1
+        else:
+            self.nm = num
+            self.dm = dem
     # convert to float
     def float(self):
         return self.nm/self.dm*1.0
@@ -39,7 +55,9 @@ class Rational:
     def __int__(self):
         return int(self.nm/self.dm)
     def __str__(self):
-        if (self.nm % self.dm == 0):
+        #print(self.nm, self.dm)
+        #if (self.nm % self.dm == 0):
+        if (self.dm == 1):
             return f"{self.int()}" 
         else:
             return f"{self.nm}/{self.dm}"
@@ -204,3 +222,5 @@ for i in range(1,5):
     else:
         print('Równanie tożsamościowe.')
     print()
+
+#print(Rational("-2/3"))
